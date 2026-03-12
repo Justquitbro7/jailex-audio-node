@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>JAILEX Cloud Audio</title></head>
+<body>
+    <script>
+        // STEP 1: Paste your unique JAILEX ID here
+        const AUDIO_CHANNEL_ID = "YOUR_SECRET_ID_HERE"; 
+        
+        console.log("JAILEX Cloud Audio Receiver Online.");
+        const eventSource = new EventSource(`https://ntfy.sh/${AUDIO_CHANNEL_ID}/sse`);
+        
+        eventSource.onmessage = (e) => {
+            const data = JSON.parse(e.data);
+            if(data.event === "message") {
+                console.log("Transmission received: " + data.message);
+                // Plays the StreamElements Brian voice directly into Lightstream
+                const url = `https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=${encodeURIComponent(data.message)}`;
+                new Audio(url).play();
+            }
+        };
+    </script>
+</body>
+</html>
