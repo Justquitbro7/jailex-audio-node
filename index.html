@@ -4,10 +4,10 @@
 <body>
     <script>
         // STEP 1: Paste your unique JAILEX ID here
-        const AUDIO_CHANNEL_ID = "const AUDIO_CHANNEL_ID = "jailex_audio_m7x9b2q";"; 
+        const AUDIO_CHANNEL_ID = "const AUDIO_CHANNEL_ID = "jailex_audio_m7x9b2q"; 
         
         console.log("JAILEX Cloud Audio Receiver Online.");
-        const eventSource = new EventSource(`https://ntfy.sh/${AUDIO_CHANNEL_ID}/sse`);
+        const eventSource = new EventSource(`https://ntfy.sh/${jailex_audio_fr9x0jxk }/sse`);
         
         eventSource.onmessage = (e) => {
             const data = JSON.parse(e.data);
@@ -22,3 +22,4 @@
 </body>
 
 </html>
+
